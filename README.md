@@ -52,7 +52,19 @@ transaction hash is printed with a stellar.expert link and saved to
 
 ### Verified testnet run
 
-<!-- EVIDENCE: filled from demo/evidence.json after the live run -->
+Run on Stellar testnet, 14 Dec 2026. Circle: Sari (organizer), Budi, Rina, Agus.
+Payout order: Agus → Budi → Rina → Sari (organizer). Winner balance
+9989.9999800 → 10029.9999700 XLM
+(40 XLM pot minus network fees). Full data: `demo/evidence.json`.
+
+| Step | Transaction |
+|---|---|
+| Schedule commitment anchored | [`4c22384f07711050…`](https://stellar.expert/explorer/testnet/tx/4c22384f0771105000216d8b62b91e6e2ec5639bfd22fb365dc064accb27a41b) |
+| Contributions (10 XLM × 3, memo `arisan-round-0`) | [`53cd206e13a84b95…`](https://stellar.expert/explorer/testnet/tx/53cd206e13a84b95b39628325913bb755aa41ddb05c8712d51fd2542e58f864c) · [`b1bdca0762bb4d1c…`](https://stellar.expert/explorer/testnet/tx/b1bdca0762bb4d1c8b1b00a9db669cb2050f2475b1358a38e5ea6f4936f0d484) · [`9f081e3adfa17490…`](https://stellar.expert/explorer/testnet/tx/9f081e3adfa17490c8d225a047c1c0c7e769b500b69680c580fbffb4a20ab638) |
+| 40 XLM pot locked as claimable balance | [`813aef450c505f7a…`](https://stellar.expert/explorer/testnet/tx/813aef450c505f7a8a7cf26dbbe2f1900a3eeef2fc5a954e6da88c12aecdd77a) |
+| Early claim attempt | rejected by network: `op_cannot_claim` |
+| Winner (Agus) claims pot after round time | [`d391d53511c6883d…`](https://stellar.expert/explorer/testnet/tx/d391d53511c6883d1c8ba1bfed2c71bf604d35c1bd4ec3ae10dd7b062ab107f7) |
+
 
 ## Design notes
 

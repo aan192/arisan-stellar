@@ -12,6 +12,8 @@ import base64
 import hashlib
 import json
 import os
+import shutil
+import subprocess
 import time
 import struct
 import urllib.parse
@@ -293,9 +295,9 @@ class Horizon:
                      "User-Agent": "arisan-stellar/1.0"},
         )
         last_exc: Exception | None = None
-        for attempt in range(4):
+        for attempt in range(3):
             try:
-                with urllib.request.urlopen(req, timeout=90) as resp:
+                with urllib.request.urlopen(req, timeout=30) as resp:
                     return json.loads(resp.read())
             except urllib.error.HTTPError as exc:
                 raise HorizonError(
@@ -304,7 +306,23 @@ class Horizon:
             except (TimeoutError, urllib.error.URLError, ConnectionError) as exc:
                 last_exc = exc
                 time.sleep(5 * (attempt + 1))
+        # Last resort: some networks/proxies handle curl better than urllib.
+        if shutil.which("curl"):
+            return self._request_curl(path, data)
         raise last_exc  # type: ignore[misc]
+
+    def _request_curl(self, path: str, data: bytes | None) -> dict:
+        cmd = ["curl", "-sS", "-m", "120", "-A", "arisan-stellar/1.0",
+               "-w", "\n%{http_code}"]
+        if data is not None:
+            cmd += ["-X", "POST", "--data-binary", "@-"]
+        cmd.append(self.base + path)
+        proc = subprocess.run(cmd, input=data, capture_output=True, timeout=150)
+        body, _, status = proc.stdout.rpartition(b"\n")
+        payload = json.loads(body or b"{}")
+        if int(status or 0) >= 400:
+            raise HorizonError(int(status), payload)
+        return payload
 
     def account(self, public_key: str) -> dict:
         return self._request(f"/accounts/{public_key}")
@@ -336,5 +354,13 @@ class Horizon:
 def fund_testnet(public_key: str) -> None:
     url = f"https://friendbot.stellar.org/?addr={public_key}"
     req = urllib.request.Request(url, headers={"User-Agent": "arisan-stellar/1.0"})
-    with urllib.request.urlopen(req, timeout=90) as resp:
-        resp.read()
+    try:
+        with urllib.request.urlopen(req, timeout=30) as resp:
+            resp.read()
+    except Exception:
+        if not shutil.which("curl"):
+            raise
+        subprocess.run(
+            ["curl", "-sS", "-m", "120", "-A", "arisan-stellar/1.0", url],
+            check=True, capture_output=True, timeout=150,
+        )

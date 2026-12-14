@@ -1,0 +1,29 @@
+{
+  "network": "stellar-testnet",
+  "transactions": {
+    "anchor_commitment": "4c22384f0771105000216d8b62b91e6e2ec5639bfd22fb365dc064accb27a41b",
+    "contribution_Budi": "53cd206e13a84b95b39628325913bb755aa41ddb05c8712d51fd2542e58f864c",
+    "contribution_Rina": "b1bdca0762bb4d1c8b1b00a9db669cb2050f2475b1358a38e5ea6f4936f0d484",
+    "contribution_Agus": "9f081e3adfa17490c8d225a047c1c0c7e769b500b69680c580fbffb4a20ab638",
+    "create_pot": "813aef450c505f7a8a7cf26dbbe2f1900a3eeef2fc5a954e6da88c12aecdd77a",
+    "winner_claim": "d391d53511c6883d1c8ba1bfed2c71bf604d35c1bd4ec3ae10dd7b062ab107f7"
+  },
+  "claimable_balance_id": "00000000186cb858f3acf38252f85658777694c6bf8b5125a152abb8090a6145211e742c",
+  "early_claim_rejected": true,
+  "winner": "Agus",
+  "winner_balance_before_claim": "9989.9999800",
+  "winner_balance_after_claim": "10029.9999700",
+  "members": {
+    "Sari (organizer)": "GDPIAFHEHJQP7LWWLBYU6XKPZVX635M2DFFAYYHGDISUJOQLWXEGNHR4",
+    "Budi": "GAM2RBVJQZNQU3KXXJHFIX6DTDPWAGYQYPGIXMA5ZRRNM7PHB4PLIFLX",
+    "Rina": "GDNLJT374ANWEGIVZQAUE3N2E67AU6J35YNC5EQBANVP2L7XDQNQTOIN",
+    "Agus": "GCASIAIPXAOOBPXEHJNEHCPX5VVAXF73F4NU5QVN54DALGYJYGK5T76R"
+  },
+  "payout_order": [
+    "Agus",
+    "Budi",
+    "Rina",
+    "Sari (organizer)"
+  ],
+  "commitment_sha256": "465f38f551e1125a081773141f6719ab99ad728b20dd9522d6ddcb902a0fe8c5"
+}

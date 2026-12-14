@@ -28,7 +28,7 @@ from arisan import (  # noqa: E402
 NAMES = ["Sari (organizer)", "Budi", "Rina", "Agus"]
 CONTRIBUTION = "10"          # XLM per member per round (testnet)
 SEED = "arisan-demo-2026-12"
-CLAIM_DELAY_S = 25           # round "date" is 25s out, so the demo is watchable
+CLAIM_DELAY_S = 180          # round "date" is 3 min out, so the demo is watchable
 GRACE_S = 7 * 24 * 3600      # organizer reclaim opens a week after claim opens
 
 EXPLORER = "https://stellar.expert/explorer/testnet/tx/"
